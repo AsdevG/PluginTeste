@@ -1,0 +1,30 @@
+name: PluginTutorial
+version: '${version}'
+author: "NinG"
+
+main: org.com.NinG.PluginTutorial.Main
+api-version: '1.21.1'
+load: POSTWORLD
+
+depend: [Vault]
+softdepend: [Essentials]
+
+commands:
+  enderchest:
+    description: Abre o enderchest do player
+    usage: /enderchest
+    aliases:
+      - cc
+      - chest
+    permission: plugintutorial.enderchest
+    permission-message: "&cVocê não tem permissão para usar este comando!"
+
+  flamecircle:
+    description: Invoca um circulo de fogo que vai até 30 blocos acima do player
+    usage: /flamecircle
+    permission: plugintutorial.flamecircle
+    permission-message: "&cVocê não tem permissão para usar este comando!"
+
+  testinv:
+    description: Abre um inventário teste
+    usage: /testinv
