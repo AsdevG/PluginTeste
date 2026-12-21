@@ -57,12 +57,13 @@
         </repository>
 
         <repository>
-            <id>codemc-creatorfromhell</id>
-            <url>https://repo.codemc.io/repository/creatorfromhell/</url>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
         </repository>
     </repositories>
 
     <dependencies>
+
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
@@ -71,9 +72,9 @@
         </dependency>
 
         <dependency>
-            <groupId>net.milkbowl.vault</groupId>
-            <artifactId>VaultUnlockedAPI</artifactId>
-            <version>2.16</version><!-- Validate this is the most recent version from the CI -->
+            <groupId>com.github.MilkBowl</groupId>
+            <artifactId>VaultAPI</artifactId>
+            <version>1.7.1</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>

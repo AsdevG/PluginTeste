@@ -6,7 +6,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 
-public class Player implements Listener {
+public class PlayerListener implements Listener {
 
     @EventHandler
     public void testPriority1(PlayerInteractAtEntityEvent event) {

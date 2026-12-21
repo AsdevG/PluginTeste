@@ -17,7 +17,6 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 import org.com.NinG.PluginTutorial.apis.Vault;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 public class TestInventory implements InventoryHolder, Listener {
@@ -30,7 +29,7 @@ public class TestInventory implements InventoryHolder, Listener {
 
     public void open(Player player) {
         inventory = Bukkit.createInventory(this, 27, Component.text("Inventário teste"));
-        inventory.setItem(11, add10Item());
+        inventory.setItem(10, add10Item());
         inventory.setItem(13, balanceItem(player));
         inventory.setItem(16, remove10Item());
         player.openInventory(inventory);
@@ -84,13 +83,13 @@ public class TestInventory implements InventoryHolder, Listener {
 
         switch (event.getRawSlot()) {
             case 11 -> {
-                if (vault.addMoney(player, BigDecimal.TEN)) {
+                if (vault.addMoney(player, 10)) {
                     player.sendMessage(Component.text("10$ foram adicionados ao seu saldo", NamedTextColor.GREEN));
                     event.getInventory().setItem(13, balanceItem(player));
                 }
             }
             case 16 -> {
-                if (vault.withdrawMoney(player, BigDecimal.TEN)) {
+                if (vault.withdrawMoney(player, 10)) {
                     player.sendMessage(Component.text("10$ foram removidos do seu saldo", NamedTextColor.RED));
                     event.getInventory().setItem(13, balanceItem(player));
                 } else {

@@ -1,5 +1,7 @@
 package org.com.NinG.PluginTutorial.commands;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.*;
 import org.com.NinG.PluginTutorial.apis.Vault;
 import org.com.NinG.PluginTutorial.util.ParticleVFX;
@@ -14,8 +16,10 @@ import java.util.List;
 public class Test implements CommandExecutor, TabCompleter {
     private final ParticleVFX particleVFX = new ParticleVFX();
     private final TestInventory testInventory;
+    private final Vault vault;
 
     public Test(Vault vault) {
+        this.vault = vault;
         this.testInventory = new TestInventory(vault);
     }
 
@@ -36,6 +40,10 @@ public class Test implements CommandExecutor, TabCompleter {
             return true;
 
         } else if (command.getName().equalsIgnoreCase("testinv")) {
+            if(vault.getEconomy() == null) {
+                player.sendMessage(Component.text("Economia indisponível no momento!", NamedTextColor.RED));
+                return true;
+            }
             testInventory.open(player);
             return true;
         }
