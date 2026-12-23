@@ -15,8 +15,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-import static org.com.NinG.PluginTutorial.util.Messages.ECONOMY_OFFLINE;
-
 public class TestInv implements CommandExecutor, TabCompleter {
     private final Vault vault;
 
