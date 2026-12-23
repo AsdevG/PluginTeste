@@ -6,10 +6,6 @@ import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
@@ -19,29 +15,29 @@ import org.com.NinG.PluginTutorial.apis.Vault;
 
 import java.util.List;
 
-public class TestInventory implements InventoryHolder, Listener {
-    private final Vault vault;
-    private Inventory inventory;
+public class TestInventory implements InventoryHolder {
+    protected final Vault vault;
+    protected Inventory inventory;
 
     public TestInventory(Vault vault) {
         this.vault = vault;
     }
 
     public void open(Player player) {
-        inventory = Bukkit.createInventory(this, 27, Component.text("Inventário teste"));
+        inventory = Bukkit.createInventory(this, 27, Component.text("Inventário teste" , NamedTextColor.GOLD));
         inventory.setItem(10, add10Item());
         inventory.setItem(13, balanceItem(player));
         inventory.setItem(16, remove10Item());
         player.openInventory(inventory);
     }
 
-    private ItemStack balanceItem(Player player) {
+    protected ItemStack balanceItem(Player player) {
         return item(Material.REDSTONE,
                 text("Poupança", NamedTextColor.GREEN),
                 List.of(
                         text("Saldo: ", NamedTextColor.GREEN)
                                 .append(text(vault.formattedBalance(player), NamedTextColor.WHITE)),
-                        text("Jogador: ", NamedTextColor.GREEN)
+                        text("Player: ", NamedTextColor.GREEN)
                                 .append(text(player.getName(), NamedTextColor.RED))));
     }
 
@@ -73,36 +69,5 @@ public class TestInventory implements InventoryHolder, Listener {
     @Override
     public @NotNull Inventory getInventory() {
         return inventory;
-    }
-
-    @EventHandler
-    public void onClick(InventoryClickEvent event) {
-        if (!(event.getInventory().getHolder() instanceof TestInventory)) return;
-        event.setCancelled(true);
-        if (!(event.getWhoClicked() instanceof Player player)) return;
-
-        switch (event.getRawSlot()) {
-            case 11 -> {
-                if (vault.addMoney(player, 10)) {
-                    player.sendMessage(Component.text("10$ foram adicionados ao seu saldo", NamedTextColor.GREEN));
-                    event.getInventory().setItem(13, balanceItem(player));
-                }
-            }
-            case 16 -> {
-                if (vault.withdrawMoney(player, 10)) {
-                    player.sendMessage(Component.text("10$ foram removidos do seu saldo", NamedTextColor.RED));
-                    event.getInventory().setItem(13, balanceItem(player));
-                } else {
-                    player.sendMessage(Component.text("Saldo insuficiente!", NamedTextColor.RED));
-                }
-            }
-        }
-    }
-
-    @EventHandler
-    public void onDrag(InventoryDragEvent event) {
-        if (event.getInventory().getHolder() instanceof TestInventory) {
-            event.setCancelled(true);
-        }
     }
 }

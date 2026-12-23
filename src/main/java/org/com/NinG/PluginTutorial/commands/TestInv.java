@@ -2,23 +2,23 @@ package org.com.NinG.PluginTutorial.commands;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.command.*;
-import org.com.NinG.PluginTutorial.apis.Vault;
-import org.com.NinG.PluginTutorial.util.ParticleVFX;
-import org.bukkit.Location;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import org.com.NinG.PluginTutorial.apis.Vault;
 import org.com.NinG.PluginTutorial.util.TestInventory;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class Test implements CommandExecutor, TabCompleter {
-    private final ParticleVFX particleVFX = new ParticleVFX();
-    private final TestInventory testInventory;
+public class TestInv implements CommandExecutor, TabCompleter {
     private final Vault vault;
+    private final TestInventory testInventory;
 
-    public Test(Vault vault) {
+    public TestInv(Vault vault) {
         this.vault = vault;
         this.testInventory = new TestInventory(vault);
     }
@@ -26,28 +26,18 @@ public class Test implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("§Apénas players podem utilizar este commando!!");
-            return true;
-        }
-
-        if (command.getName().equalsIgnoreCase("flamecircle")) {
-            Location location = player.getLocation();
-            particleVFX.drawCylinder(location, 5, 60, 30, 0.5);
-            return true;
-
-        } else if (command.getName().equalsIgnoreCase("enderchest")) {
-            player.openInventory(player.getEnderChest());
+            sender.sendMessage(Component.text("Apénas players podem usar este commando!!", NamedTextColor.RED));
             return true;
 
         } else if (command.getName().equalsIgnoreCase("testinv")) {
-            if(vault.getEconomy() == null) {
+            if (vault.getEconomy() == null) {
                 player.sendMessage(Component.text("Economia indisponível no momento!", NamedTextColor.RED));
                 return true;
             }
             testInventory.open(player);
             return true;
         }
-            return false;
+        return false;
     }
 
     @Override
