@@ -16,8 +16,8 @@ import org.com.NinG.PluginTutorial.apis.Vault;
 import java.util.List;
 
 public class TestInventory implements InventoryHolder {
-    protected final Vault vault;
-    protected Inventory inventory;
+    private final Vault vault;
+    private Inventory inventory;
 
     public TestInventory(Vault vault) {
         this.vault = vault;
@@ -31,7 +31,7 @@ public class TestInventory implements InventoryHolder {
         player.openInventory(inventory);
     }
 
-    protected ItemStack balanceItem(Player player) {
+    public ItemStack balanceItem(Player player) {
         return item(Material.REDSTONE,
                 text("Poupança", NamedTextColor.GREEN),
                 List.of(

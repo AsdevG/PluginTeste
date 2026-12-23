@@ -7,6 +7,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import org.com.NinG.PluginTutorial.util.Messages;
 import org.com.NinG.PluginTutorial.util.ParticleVFX;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -19,11 +20,15 @@ public class FlameCircle implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(!(sender instanceof Player player)) {
-            sender.sendMessage(Component.text("Apénas players podem usar esse commando!!", NamedTextColor.RED));
-        } else if(command.getName().equalsIgnoreCase("flamecircle")) {
+            sender.sendMessage(Component.text(Messages.NON_PLAYER_COMMAND_USAGE, NamedTextColor.RED));
+            return true;
+        }
+
+        if(command.getName().equalsIgnoreCase("flamecircle")) {
             particleVFX.drawCylinder(player.getLocation(),2,60, 10, 0.5);
             return true;
         }
+
         return false;
     }
 

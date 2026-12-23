@@ -9,6 +9,7 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.com.NinG.PluginTutorial.util.Messages;
 
 import java.util.List;
 
@@ -17,11 +18,15 @@ public class EnderChest implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(!(sender instanceof Player player)) {
-            sender.sendMessage(Component.text("Apénas players podem usar esse commando!!", NamedTextColor.RED));
-        } else if (command.getName().equalsIgnoreCase("enderchest")) {
+            sender.sendMessage(Component.text(Messages.NON_PLAYER_COMMAND_USAGE, NamedTextColor.RED));
+            return true;
+        }
+
+        if (command.getName().equalsIgnoreCase("enderchest")) {
             player.openInventory(player.getEnderChest());
             return true;
         }
+
         return false;
     }
 

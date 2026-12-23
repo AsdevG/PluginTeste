@@ -9,6 +9,12 @@ load: POSTWORLD
 depend: [Vault]
 softdepend: [Essentials]
 
+permissions:
+  plugintutorial.enderchest:
+    description: Permite abrir o enderchest
+    default: true
+
+
 commands:
   enderchest:
     description: Abre o enderchest do player
@@ -20,7 +26,7 @@ commands:
     permission-message: "&cVocê não tem permissão para usar este comando!"
 
   flamecircle:
-    description: Invoca um circulo de fogo que vai até 30 blocos acima do player
+    description: Invoca um circulo de fogo que vai até 10 blocos acima do player
     usage: /flamecircle
     permission: plugintutorial.flamecircle
     permission-message: "&cVocê não tem permissão para usar este comando!"
