@@ -18,7 +18,7 @@ public final class Main extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(new ListenerTestInventory(vault), this);
         commandUtils.registerCommand("enderchest", new EnderChest());
-        commandUtils.registerCommand("flameCircle", new FlameCircle());
+        commandUtils.registerCommand("flamecircle", new FlameCircle());
         commandUtils.registerCommand("testinv", new TestInv(vault));
 
     }

@@ -13,7 +13,10 @@ permissions:
   plugintutorial.enderchest:
     description: Permite abrir o enderchest
     default: true
-
+  permission:
+  plugintutorial.flamecircle:
+    description: cria um circulo de chamas até 10 blocos acima do player
+    default: false
 
 commands:
   enderchest:

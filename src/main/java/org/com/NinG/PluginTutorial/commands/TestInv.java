@@ -15,6 +15,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static org.com.NinG.PluginTutorial.util.Messages.ECONOMY_OFFLINE;
+
 public class TestInv implements CommandExecutor, TabCompleter {
     private final Vault vault;
 
@@ -31,7 +33,7 @@ public class TestInv implements CommandExecutor, TabCompleter {
 
         if (command.getName().equalsIgnoreCase("testinv")) {
             if (vault.getEconomy() == null) {
-                player.sendMessage(Component.text("Economia indisponível no momento!", NamedTextColor.RED));
+                player.sendMessage(Component.text(Messages.ECONOMY_OFFLINE, NamedTextColor.RED));
                 return true;
             }
             new TestInventory(vault).open(player);
